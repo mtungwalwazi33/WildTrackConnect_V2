@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Safari | WildTrack Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #123b2d;
+            --forest-light: #1d5942;
+            --gold: #c7a45b;
+            --cream: #f5f4ee;
+            --white: #fff;
+            --text: #24332c;
+            --muted: #7a8981;
+            --border: #e5e9e3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .navbar {
+            background: var(--forest);
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #e4eee7;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .hero {
+            background:
+                linear-gradient(rgba(12, 42, 29, .78), rgba(12, 42, 29, .78)),
+                url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=85');
+
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 65px 7%;
+        }
+
+        .hero small {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: #e0e9e3;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card,
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(20, 45, 30, .04);
+        }
+
+        .form-card h2,
+        .info-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--forest-light);
+            box-shadow: 0 0 0 3px rgba(29, 89, 66, .08);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--forest);
+            color: white;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--forest-light);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--forest);
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .info-card {
+            background: var(--forest);
+            color: white;
+        }
+
+        .info-card h2 {
+            color: white;
+        }
+
+        .info-card p {
+            color: #d6e5da;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .benefit {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding: 17px 0;
+            font-size: 12px;
+            color: #e7eee9;
+        }
+
+        .benefit strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .message {
+            background: #fff0df;
+            color: #895a19;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-card,
+            .info-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">WILDTRACK <span>CONNECT</span></div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard:home' %}">Dashboard</a>
+        <a href="{% url 'safari:safari_list' %}">Safari</a>
+        <a href="{% url 'bookings:booking_list' %}">My Bookings</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <small>YOUR NEXT ADVENTURE</small>
+    <h1>Reserve Your Wild Experience.</h1>
+    <p>
+        Discover the beauty of African wilderness. Choose your safari,
+        select your preferred date and submit your reservation request.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="form-card">
+        <h2>Safari Reservation</h2>
+        <p class="subtitle">
+            Complete the details below to request your safari experience.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="experience">SELECT SAFARI EXPERIENCE</label>
+
+                <select name="experience" id="experience" required>
+                    <option value="">Choose your experience</option>
+
+                    {% for experience in experiences %}
+                        <option value="{{ experience.id }}">
+                            {{ experience.name }} — {{ experience.location }}
+                        </option>
+                    {% empty %}
+                        <option value="" disabled>No experiences currently available</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="booking_date">PREFERRED DATE</label>
+                    <input
+                        type="date"
+                        name="booking_date"
+                        id="booking_date"
+                        min="{{ today|date:'Y-m-d' }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="number_of_guests">NUMBER OF GUESTS</label>
+                    <input
+                        type="number"
+                        name="number_of_guests"
+                        id="number_of_guests"
+                        min="1"
+                        max="50"
+                        value="1"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="special_requests">SPECIAL REQUESTS</label>
+                <textarea
+                    name="special_requests"
+                    id="special_requests"
+                    placeholder="Tell us about any special requirements, preferences or arrangements..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                SUBMIT RESERVATION REQUEST →
+            </button>
+
+            <a href="{% url 'bookings:booking_list' %}" class="back-link">
+                ← Back to My Bookings
+            </a>
+
+        </form>
+    </section>
+
+    <aside class="info-card">
+        <h2>Experience the Wild.</h2>
+
+        <p>
+            Every safari offers an opportunity to connect with nature,
+            discover wildlife and create unforgettable memories.
+        </p>
+
+        <div class="benefit">
+            <strong>01 — Authentic Experiences</strong>
+            Explore carefully selected safari activities.
+        </div>
+
+        <div class="benefit">
+            <strong>02 — Reservation Tracking</strong>
+            Follow your booking status from submission to completion.
+        </div>
+
+        <div class="benefit">
+            <strong>03 — Personalised Adventures</strong>
+            Share your special requests when submitting your reservation.
+        </div>
+
+        <div class="benefit">
+            <strong>04 — Conservation Awareness</strong>
+            Experience wildlife tourism with a conservation focus.
+        </div>
+    </aside>
+
+</main>
+
+</body>
+</html>

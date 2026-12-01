@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Package | WildTrackConnect</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f5ef;
+            font-family: Arial, sans-serif;
+            color: #26382d;
+        }
+
+        .topbar {
+            background: #183c2b;
+            color: white;
+            padding: 22px 6%;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .topbar span { color: #e1bd70; }
+
+        .confirmation {
+            max-width: 550px;
+            margin: 90px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+            text-align: center;
+        }
+
+        h1 { color: #183c2b; }
+
+        p { color: #718075; line-height: 1.7; }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        button, a {
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #b52e2e;
+            color: white;
+        }
+
+        .cancel {
+            background: #edf0ec;
+            color: #26382d;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        WILDTRACK <span>CONNECT</span>
+    </header>
+
+    <main class="confirmation">
+        <h1>Delete Safari Package?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ package.name }}</strong>?
+        </p>
+
+        <p>
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="actions">
+                <button type="submit">Yes, Delete Package</button>
+
+                <a href="{% url 'safari:package_management' %}"
+                   class="cancel">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

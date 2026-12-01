@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | WildTrack Connect</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 35px 18px;
+            background: #101914;
+            color: #edf2ed;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 760px;
+            margin: auto;
+            background: #1b2921;
+            padding: 32px;
+            border: 1px solid #34483a;
+            border-radius: 14px;
+        }
+        h1 { color: #d6a84b; margin-top: 0; }
+        .subtitle { color: #b5c2b7; margin-bottom: 28px; }
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #526456;
+            border-radius: 7px;
+            background: #111b15;
+            color: white;
+            font-size: 15px;
+        }
+        textarea { resize: vertical; }
+        .help { color: #a9b8ac; font-size: 13px; margin-top: 6px; }
+        .error { color: #ff9999; font-size: 14px; margin-top: 6px; }
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 7px;
+            background: #d6a84b;
+            color: #172017;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back { color: #d6a84b; text-decoration: none; margin-left: 15px; }
+        .messages { color: #ffb3a7; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">Farm: {{ farm.name }} — record a wildlife population observation.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <div class="help">{{ field.help_text }}</div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <button class="button" type="submit">Save Observation</button>
+            <a class="back" href="{% url 'farm:monitoring_list' farm.pk %}">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details | WildTrack Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #123b2d;
+            --forest-light: #1d5942;
+            --gold: #c7a45b;
+            --cream: #f5f4ee;
+            --text: #24332c;
+            --muted: #7a8981;
+            --border: #e5e9e3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .navbar {
+            background: var(--forest);
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #e5eee8;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .hero {
+            background: linear-gradient(110deg, #123b2d, #286447);
+            padding: 45px 7%;
+            color: white;
+        }
+
+        .hero small {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-top: 12px;
+        }
+
+        .hero p {
+            color: #dce9e0;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .confirmation {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .check {
+            width: 55px;
+            height: 55px;
+            background: #e2f4e7;
+            color: #247444;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 27px;
+            flex-shrink: 0;
+        }
+
+        .confirmation h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .confirmation p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .PENDING {
+            background: #fff2d6;
+            color: #98650b;
+        }
+
+        .CONFIRMED {
+            background: #dff5e7;
+            color: #237342;
+        }
+
+        .CANCELLED {
+            background: #ffe3e3;
+            color: #a83232;
+        }
+
+        .COMPLETED {
+            background: #e6eaf4;
+            color: #485c86;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span {
+            color: var(--muted);
+        }
+
+        .detail-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .total-card {
+            background: var(--forest);
+            color: white;
+        }
+
+        .total-card h2 {
+            color: white;
+        }
+
+        .total-price {
+            color: var(--gold);
+            font-size: 29px;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        .total-card p {
+            color: #d6e5da;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .requests {
+            background: #f7f8f4;
+            border-radius: 9px;
+            padding: 17px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #53645a;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 19px;
+            border-radius: 8px;
+            background: var(--forest);
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .btn.secondary {
+            background: white;
+            color: var(--forest);
+            border: 1px solid var(--border);
+        }
+
+        .note {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 750px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .confirmation {
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .detail-row strong {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">WILDTRACK <span>CONNECT</span></div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard:home' %}">Dashboard</a>
+        <a href="{% url 'safari:safari_list' %}">Safari Experiences</a>
+        <a href="{% url 'bookings:booking_list' %}">My Bookings</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <small>RESERVATION INFORMATION</small>
+    <h1>Your Booking Details</h1>
+    <p>Review your safari reservation and keep track of its progress.</p>
+</section>
+
+<main class="container">
+
+    <section class="confirmation">
+        <div class="check">✓</div>
+
+        <div>
+            <h2>Booking Request Received!</h2>
+
+            <p>
+                Your reservation request has been recorded.
+                Please check your booking status for confirmation.
+            </p>
+
+            <span class="status {{ booking.status }}">
+                {{ booking.get_status_display }}
+            </span>
+        </div>
+    </section>
+
+    <div class="content-grid">
+
+        <section>
+
+            <div class="card">
+                <h2>Safari Experience</h2>
+
+                <div class="detail-row">
+                    <span>Experience</span>
+                    <strong>{{ booking.experience.name }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Category</span>
+                    <strong>{{ booking.experience.get_category_display }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Location</span>
+                    <strong>{{ booking.experience.location }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Duration</span>
+                    <strong>{{ booking.experience.duration }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Booking date</span>
+                    <strong>{{ booking.booking_date|date:"d F Y" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Number of guests</span>
+                    <strong>{{ booking.number_of_guests }}</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Customer Information</h2>
+
+                <div class="detail-row">
+                    <span>Customer</span>
+                    <strong>{{ booking.customer.username }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Booking reference</span>
+                    <strong>WT-{{ booking.id }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Submitted</span>
+                    <strong>{{ booking.created_at|date:"d M Y, H:i" }}</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Special Requests</h2>
+
+                <div class="requests">
+                    {% if booking.special_requests %}
+                        {{ booking.special_requests|linebreaksbr }}
+                    {% else %}
+                        No special requests provided.
+                    {% endif %}
+                </div>
+            </div>
+
+        </section>
+
+        <aside>
+
+            <div class="card total-card">
+                <h2>Booking Summary</h2>
+
+                <p>Estimated total price</p>
+
+                <div class="total-price">
+                    {{ booking.total_price|floatformat:2 }}
+                </div>
+
+                <p>
+                    {{ booking.number_of_guests }} guest(s)
+                    × {{ booking.experience.price|floatformat:2 }}
+                    per guest
+                </p>
+
+                <p style="margin-top:20px;">
+                    Final arrangements and payment details
+                    can be provided when your booking is confirmed.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Booking Progress</h2>
+
+                <div class="detail-row">
+                    <span>Request submitted</span>
+                    <strong>✓</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Reservation status</span>
+                    <strong>{{ booking.get_status_display }}</strong>
+                </div>
+
+                <p class="note">
+                    Your booking currently reflects the status shown above.
+                    Contact the relevant safari administrator for assistance
+                    with your reservation.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'bookings:booking_list' %}" class="btn">
+            VIEW ALL BOOKINGS
+        </a>
+
+        <a href="{% url 'safari:safari_list' %}" class="btn secondary">
+            EXPLORE MORE SAFARIS
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

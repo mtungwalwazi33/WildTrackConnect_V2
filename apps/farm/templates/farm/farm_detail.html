@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ farm.name }} | WildTrack Connect</title>
+
+    <style>
+        :root {
+            --forest: #101b17;
+            --panel: #1c3027;
+            --input: #263b31;
+            --gold: #d6a84b;
+            --text: #f3f5f1;
+            --muted: #a4b5aa;
+            --border: #40594b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            background: var(--forest);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .farm-header {
+            background: linear-gradient(135deg, #1c3027, #263b31);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .location { color: var(--muted); }
+
+        .status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #1f5138;
+            color: #9be4b4;
+        }
+
+        .inactive {
+            background: #59332d;
+            color: #ffb6a9;
+        }
+
+        .farm-image {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+
+        .label { color: var(--muted); }
+
+        .value {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .habitat, .observation {
+            background: var(--input);
+            border-radius: 9px;
+            padding: 17px;
+            margin-top: 13px;
+        }
+
+        .habitat h3, .observation h3 {
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .habitat p, .observation p {
+            color: var(--muted);
+            margin: 7px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 15px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading p { margin-top: 5px; }
+
+        .monitoring-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .monitoring-stat {
+            background: var(--input);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 9px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .monitoring-stat span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .monitoring-stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 24px;
+            margin-top: 7px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #17231a;
+        }
+
+        .btn-dark {
+            background: var(--input);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: #783b34;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .messages {
+            padding: 12px 16px;
+            background: #1f5138;
+            border-radius: 7px;
+            color: #9be4b4;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 26px; }
+            .farm-header { padding: 23px; }
+            .detail-row { flex-direction: column; }
+            .value { text-align: left; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'farm:dashboard' %}" class="back-link">
+        ← Back to Farm Dashboard
+    </a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="farm-header">
+
+        <span class="eyebrow">WildTrack Connect / Farm Profile</span>
+
+        <h1>{{ farm.name }}</h1>
+
+        <p class="location">
+            {{ farm.location }}
+            {% if farm.district %}, {{ farm.district }}{% endif %}
+            {% if farm.province %}, {{ farm.province }}{% endif %}
+        </p>
+
+        {% if farm.is_active %}
+            <span class="status active">ACTIVE PROPERTY</span>
+        {% else %}
+            <span class="status inactive">INACTIVE PROPERTY</span>
+        {% endif %}
+
+        {% if farm.image %}
+            <img src="{{ farm.image.url }}"
+                 alt="{{ farm.name }}"
+                 class="farm-image">
+        {% endif %}
+
+    </section>
+
+    <div class="grid">
+
+        <section class="card">
+
+            <h2>Property Information</h2>
+
+            <div class="detail-row">
+                <span class="label">Farm name</span>
+                <span class="value">{{ farm.name }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Total land area</span>
+                <span class="value">{{ farm.area_hectares }} hectares</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Established</span>
+                <span class="value">
+                    {{ farm.established_date|date:"d M Y"|default:"Not specified" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Property status</span>
+                <span class="value">
+                    {% if farm.is_active %}Active{% else %}Inactive{% endif %}
+                </span>
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Ownership & Management</h2>
+
+            <div class="detail-row">
+                <span class="label">Property owner</span>
+                <span class="value">{{ farm.owner }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Farm manager</span>
+                <span class="value">
+                    {{ farm.manager|default:"Not assigned" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">District</span>
+                <span class="value">
+                    {{ farm.district|default:"Not specified" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Province</span>
+                <span class="value">
+                    {{ farm.province|default:"Not specified" }}
+                </span>
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="card">
+
+        <h2>Farm Description</h2>
+
+        <p class="description">
+            {{ farm.description|default:"No property description has been added yet." }}
+        </p>
+
+    </section>
+
+    <!-- HABITAT MANAGEMENT -->
+
+    <section class="card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Habitat Management</h2>
+                <p class="description">
+                    Habitats registered within this property.
+                </p>
+            </div>
+
+            <a href="{% url 'farm:habitat_create' farm.pk %}"
+               class="btn btn-gold">
+                + Add Habitat
+            </a>
+        </div>
+
+        {% for habitat in farm.habitats.all %}
+
+            <div class="habitat">
+
+                <h3>
+                    <a href="{% url 'farm:habitat_detail' habitat.pk %}"
+                       style="color:var(--gold); text-decoration:none;">
+                        {{ habitat.name }}
+                    </a>
+                </h3>
+
+                <p>Type: {{ habitat.get_habitat_type_display }}</p>
+
+                <p>Area: {{ habitat.area_hectares }} hectares</p>
+
+                <p>
+                    Condition:
+                    {{ habitat.condition|default:"Not assessed" }}
+                </p>
+
+                {% if habitat.description %}
+                    <p>{{ habitat.description }}</p>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty">
+                No habitats have been registered for this farm yet.
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- WILDLIFE MONITORING -->
+
+    <section class="card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Wildlife Monitoring</h2>
+                <p class="description">
+                    Monitor wildlife populations and maintain observation
+                    records across this property.
+                </p>
+            </div>
+
+            <a href="{% url 'farm:monitoring_create' farm.pk %}"
+               class="btn btn-gold">
+                + Record Observation
+            </a>
+        </div>
+
+        <div class="monitoring-stats">
+
+            <div class="monitoring-stat">
+                <span>Total observations</span>
+                <strong>{{ farm.monitoring_records.count }}</strong>
+            </div>
+
+            <div class="monitoring-stat">
+                <span>Habitats registered</span>
+                <strong>{{ farm.habitats.count }}</strong>
+            </div>
+
+        </div>
+
+        <h3 style="color:var(--text); font-size:16px; margin-top:25px;">
+            Recent Wildlife Observations
+        </h3>
+
+        {% for record in farm.monitoring_records.all|slice:":5" %}
+
+            <div class="observation">
+
+                <h3 style="color:var(--gold);">
+                    {{ record.species }}
+                </h3>
+
+                <p>
+                    <strong>Population recorded:</strong>
+                    {{ record.population_count }}
+                </p>
+
+                <p>
+                    <strong>Monitoring date:</strong>
+                    {{ record.monitoring_date|date:"d M Y" }}
+                </p>
+
+                <p>
+                    <strong>Habitat:</strong>
+                    {{ record.habitat|default:"Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Observed by:</strong>
+                    {{ record.observed_by|default:"Unknown" }}
+                </p>
+
+                <a href="{% url 'farm:monitoring_detail' record.pk %}"
+                   class="btn btn-dark btn-small">
+                    View Observation
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty">
+                No wildlife observations have been recorded for this farm yet.
+                Start by recording your first wildlife observation.
+            </p>
+
+        {% endfor %}
+
+        <div style="margin-top:22px;">
+            <a href="{% url 'farm:monitoring_list' farm.pk %}"
+               class="btn btn-dark">
+                View All Monitoring Records →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- FARM ACTIONS -->
+
+    <div class="actions">
+
+        <a href="{% url 'farm:update' farm.pk %}" class="btn btn-gold">
+            Edit Farm Information
+        </a>
+
+        <form method="POST"
+              action="{% url 'farm:toggle_status' farm.pk %}">
+            {% csrf_token %}
+
+            {% if farm.is_active %}
+                <button type="submit" class="btn btn-danger">
+                    Deactivate Farm
+                </button>
+            {% else %}
+                <button type="submit" class="btn btn-dark">
+                    Activate Farm
+                </button>
+            {% endif %}
+
+        </form>
+
+        <a href="{% url 'farm:dashboard' %}" class="btn btn-dark">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

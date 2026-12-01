@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:900px; margin:40px auto; padding:25px;">
+    <h1>{{ habitat.name }}</h1>
+
+    <p><strong>Farm:</strong>
+        <a href="{% url 'farm:detail' habitat.farm.pk %}">
+            {{ habitat.farm.name }}
+        </a>
+    </p>
+
+    <p><strong>Habitat type:</strong> {{ habitat.get_habitat_type_display }}</p>
+    <p><strong>Area:</strong> {{ habitat.area_hectares }} hectares</p>
+    <p><strong>Condition:</strong> {{ habitat.condition|default:"Not specified" }}</p>
+    <p><strong>Description:</strong> {{ habitat.description|default:"No description provided." }}</p>
+
+    <a href="{% url 'farm:detail' habitat.farm.pk %}">Back to Farm</a>
+</div>
+{% endblock %}

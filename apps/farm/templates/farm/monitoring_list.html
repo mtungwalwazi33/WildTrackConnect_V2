@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Monitoring | WildTrack Connect</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 35px 18px;
+            background: #101914;
+            color: #edf2ed;
+            font-family: Arial, sans-serif;
+        }
+        .container { max-width: 1100px; margin: auto; }
+        h1 { color: #d6a84b; }
+        .muted { color: #b5c2b7; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 25px 0;
+        }
+        .stat, .panel {
+            background: #1b2921;
+            border: 1px solid #34483a;
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .stat strong {
+            display: block;
+            color: #d6a84b;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 7px;
+            background: #d6a84b;
+            color: #172017;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #34483a;
+        }
+        th { color: #d6a84b; }
+        td a { color: #e5bd68; text-decoration: none; }
+        .empty { padding: 25px 0; color: #b5c2b7; }
+        @media (max-width: 650px) {
+            .table-wrap { overflow-x: auto; }
+            table { min-width: 650px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <p class="muted">FARM MANAGEMENT / WILDLIFE MONITORING</p>
+        <h1>Wildlife Monitoring</h1>
+        <p class="muted">Farm: {{ farm.name }}</p>
+
+        <div class="stats">
+            <section class="stat">
+                Total observations
+                <strong>{{ total_observations }}</strong>
+            </section>
+            <section class="stat">
+                Animals recorded across observations
+                <strong>{{ total_animals_recorded }}</strong>
+            </section>
+        </div>
+
+        <p>
+            <a class="button" href="{% url 'farm:monitoring_create' farm.pk %}">
+                + Record Observation
+            </a>
+        </p>
+
+        <section class="panel">
+            <h2>Observation History</h2>
+
+            {% if records %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Species</th>
+                                <th>Population</th>
+                                <th>Habitat</th>
+                                <th>Observed by</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in records %}
+                                <tr>
+                                    <td>{{ record.monitoring_date|date:"d M Y" }}</td>
+                                    <td>{{ record.species }}</td>
+                                    <td>{{ record.population_count }}</td>
+                                    <td>{{ record.habitat|default:"Not specified" }}</td>
+                                    <td>{{ record.observed_by|default:"Unknown" }}</td>
+                                    <td>
+                                        <a href="{% url 'farm:monitoring_detail' record.pk %}">
+                                            View record
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty">No wildlife observations have been recorded for this farm yet.</p>
+            {% endif %}
+        </section>
+
+        <p style="margin-top: 25px;">
+            <a href="{% url 'farm:detail' farm.pk %}" style="color:#d6a84b;">
+                ← Back to farm
+            </a>
+        </p>
+    </main>
+</body>
+</html>

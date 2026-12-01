@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safari Package Management | WildTrack Connect</title>
+
+    <style>
+        :root {
+            --forest: #123c2b;
+            --forest-dark: #09291d;
+            --gold: #d6a84b;
+            --cream: #f7f5ed;
+            --white: #ffffff;
+            --text: #26352d;
+            --muted: #78847c;
+            --border: #e5e9e3;
+            --danger: #b83b3b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .topbar {
+            background: var(--forest-dark);
+            color: white;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: 45px auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #98752f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--forest);
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--forest-dark);
+        }
+
+        .btn-edit {
+            background: #e8efe9;
+            color: var(--forest);
+        }
+
+        .btn-delete {
+            background: #fbeaea;
+            color: var(--danger);
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #e5f3e8;
+            color: #245b35;
+            padding: 14px 18px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .table-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(15, 45, 30, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        .table-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h2 {
+            color: var(--forest);
+            font-size: 18px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8faf7;
+            color: #68756c;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        .package {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .package img,
+        .image-placeholder {
+            width: 62px;
+            height: 52px;
+            border-radius: 7px;
+            object-fit: cover;
+            background: #e9eee8;
+            flex-shrink: 0;
+        }
+
+        .image-placeholder {
+            display: grid;
+            place-items: center;
+            color: var(--forest);
+            font-size: 22px;
+        }
+
+        .package-name {
+            font-weight: bold;
+            color: var(--forest);
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--forest);
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #e6f4e9;
+            color: #26723b;
+        }
+
+        .unavailable {
+            background: #fbeaea;
+            color: var(--danger);
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .actions .btn {
+            padding: 9px 12px;
+        }
+
+        .empty {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty h3 {
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 28px auto;
+            }
+
+            .heading {
+                align-items: flex-start;
+            }
+
+            .heading .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">WILDTRACK <span>CONNECT</span></div>
+    <a href="{% url 'dashboard:home' %}">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <div>
+            <p class="eyebrow">Safari Operations</p>
+            <h1>Package Management</h1>
+            <p class="subtitle">
+                Create, update and manage the safari experiences offered on your platform.
+            </p>
+        </div>
+
+        <a href="{% url 'safari:package_create' %}" class="btn btn-primary">
+            + Add New Package
+        </a>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="table-card">
+
+        <div class="table-header">
+            <h2>All Safari Packages</h2>
+            <span class="muted">{{ packages|length }} package(s)</span>
+        </div>
+
+        {% if packages %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Availability</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for package in packages %}
+                            <tr>
+                                <td>
+                                    <div class="package">
+                                        {% if package.image %}
+                                            <img src="{{ package.image.url }}"
+                                                 alt="{{ package.name }}">
+                                        {% else %}
+                                            <div class="image-placeholder">✦</div>
+                                        {% endif %}
+
+                                        <div>
+                                            <div class="package-name">
+                                                {{ package.name }}
+                                            </div>
+                                            <div class="muted">
+                                                {{ package.slug }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>{{ package.get_category_display }}</td>
+                                <td>{{ package.location }}</td>
+                                <td>{{ package.duration }}</td>
+
+                                <td class="price">
+                                    {{ package.price|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    {% if package.available %}
+                                        <span class="status available">Available</span>
+                                    {% else %}
+                                        <span class="status unavailable">Unavailable</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="actions">
+                                        <a href="{% url 'safari:package_edit' package.id %}"
+                                           class="btn btn-edit">Edit</a>
+
+                                        <a href="{% url 'safari:package_delete' package.id %}"
+                                           class="btn btn-delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                <h3>No safari packages yet</h3>
+                <p>Create your first package to start managing safari offerings.</p>
+            </div>
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    WildTrack Connect · Safari Operations Management
+</footer>
+
+</body>
+</html>

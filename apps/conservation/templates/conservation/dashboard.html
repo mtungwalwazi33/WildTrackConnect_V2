@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildTrack Connect | Conservation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #173d32;
+            --forest-light: #245545;
+            --gold: #c9a45c;
+            --cream: #f5f3ec;
+            --white: #ffffff;
+            --text: #26342e;
+            --muted: #829087;
+            --border: #e7e9e3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--forest);
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b8c7bf;
+            margin-bottom: 45px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #9aafa4;
+            letter-spacing: 2px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #d9e4dd;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--forest-light);
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-top: 7px;
+        }
+
+        .user {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .hero {
+            min-height: 245px;
+            border-radius: 15px;
+            padding: 35px;
+            color: white;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(12,35,27,.94), rgba(12,35,27,.35)),
+                url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1500&q=85')
+                center/cover;
+            margin-bottom: 28px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #e1e9e3;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            background: #edf3ed;
+            border-radius: 10px;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            margin-top: 7px;
+            color: var(--forest);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+        }
+
+        .panel-link {
+            color: var(--forest-light);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .record {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .record:last-child {
+            border-bottom: none;
+        }
+
+        .record strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .record small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            background: #edf4ed;
+            color: #326a43;
+            margin-top: 8px;
+        }
+
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .species-card {
+            background: #fafbf8;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .species-card h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .species-card p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .empty {
+            padding: 20px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 30px 0 10px;
+        }
+
+        @media(max-width: 1050px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .species-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .species-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">WildTrack<span>.</span></div>
+        <div class="brand-subtitle">CONNECT · CONSERVE · EXPLORE</div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a class="nav-link" href="{% url 'dashboard:home' %}">⌂ Dashboard</a>
+        <a class="nav-link" href="{% url 'safari:safari_list' %}">◎ Safari Experiences</a>
+        <a class="nav-link" href="{% url 'bookings:booking_list' %}">▤ Bookings</a>
+        <a class="nav-link active" href="{% url 'conservation:dashboard' %}">♧ Conservation</a>
+
+        <div class="nav-label">MANAGEMENT</div>
+        <a class="nav-link" href="/admin/">⚙ Administration</a>
+        <a class="nav-link" href="{% url 'accounts:logout' %}">↪ Sign Out</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">Wildlife protection & management</div>
+                <h1>Conservation Dashboard</h1>
+            </div>
+            <div class="user">
+                Welcome, {{ request.user.username }}
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">Protecting our natural heritage</div>
+                <h2>Every Species Matters.</h2>
+                <p>
+                    Monitor wildlife populations, record sightings,
+                    coordinate conservation projects and support
+                    the protection of our natural ecosystems.
+                </p>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">♧</div>
+                <p>Registered Species</p>
+                <h3>{{ total_species }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◎</div>
+                <p>Wildlife Sightings</p>
+                <h3>{{ total_sightings }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◇</div>
+                <p>Conservation Projects</p>
+                <h3>{{ total_projects }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">↗</div>
+                <p>Ongoing Projects</p>
+                <h3>{{ ongoing_projects }}</h3>
+            </div>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-bottom:28px;">
+
+    <a href="{% url 'conservation:species_list' %}"
+       style="background:white;padding:22px;border-radius:12px;text-decoration:none;color:#173d32;border:1px solid #e7e9e3;">
+        <strong>Wildlife Species</strong>
+        <p style="font-size:12px;color:#829087;">Register and manage species →</p>
+    </a>
+
+    <a href="{% url 'conservation:sighting_list' %}"
+       style="background:white;padding:22px;border-radius:12px;text-decoration:none;color:#173d32;border:1px solid #e7e9e3;">
+        <strong>Wildlife Sightings</strong>
+        <p style="font-size:12px;color:#829087;">Record and manage sightings →</p>
+    </a>
+
+    <a href="{% url 'conservation:project_list' %}"
+       style="background:white;padding:22px;border-radius:12px;text-decoration:none;color:#173d32;border:1px solid #e7e9e3;">
+        <strong>Conservation Projects</strong>
+        <p style="font-size:12px;color:#829087;">Create and track projects →</p>
+    </a>
+
+</section>
+
+        </section>
+
+        <section class="section-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Recent Wildlife Sightings</h3>
+                    <a class="panel-link" href="/admin/">MANAGE</a>
+                </div>
+
+                {% for sighting in recent_sightings %}
+                    <div class="record">
+                        <strong>{{ sighting.species.name }}</strong>
+                        <small>
+                            {{ sighting.location }} ·
+                            {{ sighting.sighting_date }}
+                        </small>
+                        <div>
+                            <span class="status">
+                                {{ sighting.number_observed }} observed
+                            </span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="empty">
+                        No wildlife sightings have been recorded yet.
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Conservation Projects</h3>
+                    <a class="panel-link" href="/admin/">MANAGE</a>
+                </div>
+
+                {% for project in recent_projects %}
+                    <div class="record">
+                        <strong>{{ project.name }}</strong>
+                        <small>
+                            {{ project.location }} ·
+                            {{ project.start_date }}
+                        </small>
+                        <div>
+                            <span class="status">
+                                {{ project.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="empty">
+                        No conservation projects have been added yet.
+                    </div>
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3>Registered Wildlife Species</h3>
+                <a class="panel-link" href="/admin/">VIEW ALL</a>
+            </div>
+
+            <div class="species-grid">
+                {% for species in species_list %}
+                    <div class="species-card">
+                        <h4>{{ species.name }}</h4>
+                        <p>{{ species.category }}</p>
+                        <p>{{ species.get_conservation_status_display }}</p>
+                        <p>Estimated population: {{ species.estimated_population }}</p>
+                    </div>
+                {% empty %}
+                    <div class="empty">
+                        No wildlife species have been registered yet.
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 WildTrack Connect · Wildlife Conservation Management
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

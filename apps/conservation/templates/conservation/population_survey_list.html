@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Population Surveys | WildTrack Connect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f2;
+            color: #26352a;
+        }
+
+        .header {
+            background: #173d2b;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #c59b45;
+            color: #17291d;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #d9b45e;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e7ece7;
+        }
+
+        th {
+            background: #edf3ed;
+            color: #173d2b;
+        }
+
+        .status {
+            background: #e1f1e5;
+            color: #24633a;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .edit {
+            color: #24633a;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .delete {
+            border: none;
+            background: none;
+            color: #b83232;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #718075;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            color: #24633a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #e1f1e5;
+            color: #24633a;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Wildlife Population Monitoring</h1>
+    <p>Track wildlife population estimates and historical survey records.</p>
+</header>
+
+<main class="container">
+
+    <div class="topbar">
+        <div>
+            <h2>Population Survey Records</h2>
+            <p>Manage and review wildlife population surveys.</p>
+        </div>
+
+        <a href="{% url 'conservation:population_survey_create' %}"
+           class="button">
+            + Record New Survey
+        </a>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Species</th>
+                    <th>Survey Date</th>
+                    <th>Location</th>
+                    <th>Estimated Population</th>
+                    <th>Survey Method</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for survey in items %}
+                    <tr>
+                        <td><strong>{{ survey.species.name }}</strong></td>
+                        <td>{{ survey.survey_date|date:"d M Y" }}</td>
+                        <td>{{ survey.location }}</td>
+                        <td>{{ survey.estimated_population }}</td>
+                        <td>{{ survey.get_survey_method_display }}</td>
+                        <td>
+                            <a class="edit"
+                               href="{% url 'conservation:population_survey_update' survey.pk %}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'conservation:population_survey_delete' survey.pk %}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Delete this population survey?');">
+                                {% csrf_token %}
+                                <button type="submit" class="delete">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No population surveys available yet.
+                            Record your first wildlife population survey.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <a href="{% url 'conservation:dashboard' %}" class="back">
+        ← Back to Conservation Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

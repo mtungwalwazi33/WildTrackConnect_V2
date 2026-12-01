@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observation Details | WildTrack Connect</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 35px 18px;
+            background: #101914;
+            color: #edf2ed;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 760px;
+            margin: auto;
+            padding: 32px;
+            background: #1b2921;
+            border: 1px solid #34483a;
+            border-radius: 14px;
+        }
+        h1 { color: #d6a84b; }
+        .item {
+            padding: 15px 0;
+            border-bottom: 1px solid #34483a;
+        }
+        .label { color: #aebcaf; font-size: 13px; }
+        .value { margin-top: 7px; font-size: 17px; }
+        a { display: inline-block; margin-top: 25px; color: #d6a84b; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <p class="label">WILDLIFE MONITORING RECORD</p>
+        <h1>{{ record.species }}</h1>
+
+        <div class="item">
+            <div class="label">Farm</div>
+            <div class="value">{{ record.farm.name }}</div>
+        </div>
+
+        <div class="item">
+            <div class="label">Habitat</div>
+            <div class="value">{{ record.habitat|default:"Not specified" }}</div>
+        </div>
+
+        <div class="item">
+            <div class="label">Population count</div>
+            <div class="value">{{ record.population_count }}</div>
+        </div>
+
+        <div class="item">
+            <div class="label">Monitoring date</div>
+            <div class="value">{{ record.monitoring_date|date:"d F Y" }}</div>
+        </div>
+
+        <div class="item">
+            <div class="label">Observed by</div>
+            <div class="value">{{ record.observed_by|default:"Unknown" }}</div>
+        </div>
+
+        <div class="item">
+            <div class="label">Observation notes</div>
+            <div class="value">{{ record.observation_notes|default:"No additional notes."|linebreaksbr }}</div>
+        </div>
+
+        <a href="{% url 'farm:monitoring_list' record.farm.pk %}">
+            ← Back to monitoring history
+        </a>
+    </main>
+</body>
+</html>

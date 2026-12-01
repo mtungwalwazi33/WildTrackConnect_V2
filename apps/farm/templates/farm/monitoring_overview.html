@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Monitoring | WildTrack Connect</title>
+    <style>
+        :root {
+            --green: #183c2b;
+            --gold: #d6a84b;
+            --bg: #101713;
+            --panel: #19231d;
+            --text: #f2f4ef;
+            --muted: #aeb9af;
+            --line: #304238;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.5 Arial, sans-serif;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 5%;
+            background: var(--green);
+            border-bottom: 1px solid var(--line);
+        }
+        header a, .button {
+            color: var(--text);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+        main { max-width: 1150px; margin: 38px auto; padding: 0 20px; }
+        h1 { margin: 0 0 6px; }
+        .muted { color: var(--muted); }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin: 24px 0;
+        }
+        .metric, .table-wrap {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .metric strong {
+            display: block;
+            color: var(--gold);
+            font-size: 25px;
+        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+        th { color: var(--gold); font-weight: 600; }
+        td a { color: var(--gold); }
+        .empty { padding: 24px 0; color: var(--muted); }
+        @media (max-width: 600px) {
+            header { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>WildTrack Connect <span style="color: var(--gold)">/ Wildlife Monitoring</span></strong>
+        <nav>
+            <a href="{% url 'farm:dashboard' %}">Farm Dashboard</a>
+            <a href="{% url 'farm:habitat_list' %}">Habitats</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Wildlife Monitoring</h1>
+        <p class="muted">Monitoring records across the farms you can access.</p>
+
+        <section class="summary">
+            <div class="metric">
+                <span class="muted">Observation records</span>
+                <strong>{{ total_observations }}</strong>
+            </div>
+            <div class="metric">
+                <span class="muted">Animals recorded</span>
+                <strong>{{ total_animals_recorded }}</strong>
+            </div>
+            <div class="metric">
+                <span class="muted">Accessible farms</span>
+                <strong>{{ farms|length }}</strong>
+            </div>
+        </section>
+
+        <section class="table-wrap">
+            {% if records %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Farm</th>
+                            <th>Species</th>
+                            <th>Habitat</th>
+                            <th>Population</th>
+                            <th>Recorded by</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record.monitoring_date|date:"d M Y" }}</td>
+                                <td>{{ record.farm.name }}</td>
+                                <td>{{ record.species }}</td>
+                                <td>{{ record.habitat|default:"—" }}</td>
+                                <td>{{ record.population_count }}</td>
+                                <td>{{ record.observed_by }}</td>
+                                <td><a href="{% url 'farm:monitoring_detail' record.pk %}">View</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No wildlife monitoring records are available for your accessible farms yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

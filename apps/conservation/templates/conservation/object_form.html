@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | WildTrack Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f3ec; color: #26342e; font-family: 'DM Sans', sans-serif; }
+        .sidebar { position: fixed; inset: 0 auto 0 0; width: 240px; background: #173d32; color: white; padding: 30px 20px; }
+        .brand { font: 700 24px 'Playfair Display', serif; margin-bottom: 8px; }
+        .brand span { color: #c9a45c; }
+        .subtitle { font-size: 10px; letter-spacing: 2px; color: #b8c7bf; margin-bottom: 45px; }
+        .nav { display: block; color: #d9e4dd; text-decoration: none; padding: 13px; margin: 5px 0; border-radius: 8px; font-size: 13px; }
+        .nav:hover, .nav.active { background: #245545; color: white; }
+        main { margin-left: 240px; padding: 38px; }
+        .eyebrow { color: #b18b45; letter-spacing: 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        h1 { font: 700 30px 'Playfair Display', serif; margin: 8px 0 25px; }
+        .form-panel { max-width: 800px; background: white; border: 1px solid #e7e9e3; border-radius: 12px; padding: 30px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .field { margin-bottom: 20px; }
+        .field.full { grid-column: 1 / -1; }
+        label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+        input, select, textarea { width: 100%; border: 1px solid #dfe4dc; border-radius: 7px; padding: 12px; font: 13px 'DM Sans', sans-serif; background: #fff; color: #26342e; }
+        input:focus, select:focus, textarea:focus { outline: 2px solid #c9a45c; border-color: transparent; }
+        textarea { resize: vertical; }
+        .helptext { display: block; color: #829087; font-size: 11px; margin-top: 6px; }
+        .errorlist { color: #a33d32; font-size: 11px; padding-left: 17px; margin: 6px 0; }
+        .form-errors { color: #a33d32; font-size: 12px; margin-bottom: 15px; }
+        .actions { display: flex; gap: 10px; margin-top: 10px; }
+        .button { border: 0; border-radius: 7px; padding: 13px 19px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+        .primary { background: #173d32; color: white; }
+        .secondary { background: #edf1eb; color: #245545; }
+        @media(max-width: 750px) {
+            .sidebar { position: static; width: auto; padding: 20px; }
+            .subtitle { margin-bottom: 15px; }
+            main { margin: 0; padding: 22px 15px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .form-panel { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">WildTrack<span>.</span></div>
+    <div class="subtitle">CONNECT · CONSERVE · EXPLORE</div>
+    <a class="nav" href="{% url 'dashboard:home' %}">⌂ Dashboard</a>
+    <a class="nav" href="{% url 'safari:safari_list' %}">◎ Safari Experiences</a>
+    <a class="nav" href="{% url 'bookings:booking_list' %}">▤ Bookings</a>
+    <a class="nav active" href="{% url 'conservation:dashboard' %}">♧ Conservation</a>
+    <a class="nav" href="{% url 'conservation:species_list' %}">Wildlife Species</a>
+    <a class="nav" href="{% url 'conservation:sighting_list' %}">Wildlife Sightings</a>
+    <a class="nav" href="{% url 'conservation:project_list' %}">Conservation Projects</a>
+    <a class="nav" href="/admin/">⚙ Administration</a>
+    <a class="nav" href="{% url 'accounts:logout' %}">↪ Sign Out</a>
+</aside>
+
+<main>
+    <div class="eyebrow">WildTrack Connect / Conservation Management</div>
+    <h1>{{ page_title }}</h1>
+
+    <section class="form-panel">
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                {% for field in form %}
+                    <div class="field {% if field.name == 'description' or field.name == 'observations' %}full{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <span class="helptext">{{ field.help_text }}</span>
+                        {% endif %}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="actions">
+                <button class="button primary" type="submit">Save Record</button>
+
+                {% if section == "species" %}
+                    <a class="button secondary" href="{% url 'conservation:species_list' %}">Cancel</a>
+                {% elif section == "sightings" %}
+                    <a class="button secondary" href="{% url 'conservation:sighting_list' %}">Cancel</a>
+                {% else %}
+                    <a class="button secondary" href="{% url 'conservation:project_list' %}">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
